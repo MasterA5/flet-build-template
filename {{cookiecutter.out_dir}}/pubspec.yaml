@@ -1,5 +1,5 @@
-name: {{ cookiecutter.project_name.replace("-", "_") }}
-description: {{ cookiecutter.project_description }}
+name: '{{ cookiecutter.project_name }}'
+description: '{{ cookiecutter.project_description }}'
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -10,31 +10,48 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  
+  serious_python: 0.9.11
 
-  serious_python: ^0.7.0
-  # serious_python:
-  #   git:
-  #     url: https://github.com/flet-dev/serious-python
-  #     path: src/serious_python
-  #     ref: 'd059aef'
+  path: ^1.9.0
+  url_strategy: ^0.2.0
+  cupertino_icons: ^1.0.6
+  path_provider: ^2.1.4
+  package_info_plus: ^8.0.2
+  window_manager: ^0.4.3
+  
+dependency_overrides:
+  flet: 0.28.3
 
-  flet: ^0.19.0
   # flet:
   #   git:
+  #     path: packages/flet
+  #     ref: feodor/flet-0-27-5-fixes
   #     url: https://github.com/flet-dev/flet.git
-  #     path: package
-  #     ref: '37b9581'
-  
-  path: ^1.8.3
-  url_strategy: ^0.2.0
-  cupertino_icons: ^1.0.2
+
+  # serious_python: 0.9.6
+
+  # serious_python:
+  #   git:
+  #     url: https://github.com/flet-dev/serious-python.git
+  #     ref: app-zip-windows-fix
+  #     path: src/serious_python
+
+  wakelock_plus: ^1.2.10
+  web: ^1.0.0
+  window_manager: ^0.4.3
+
+# {% if 'flet_webview' in cookiecutter.flutter.dependencies %}
+  webview_flutter_android: 4.10.1
+# {% endif %}
+
+# {% if 'flet_audio_recorder' in cookiecutter.flutter.dependencies %}
+  record: ^5.1.1
+# {% endif %}
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-
-  flutter_launcher_icons: "^0.13.1"
-  flutter_native_splash: ^2.3.6
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
   flutter_lints: ^2.0.0
 
 flutter:
@@ -51,6 +68,8 @@ flutter_launcher_icons:
 
   android: true
   image_path_android: "images/icon.png"
+  adaptive_icon_background: '#ffffff'
+  adaptive_icon_foreground: images/icon.png
 
   ios: true
   image_path_ios: "images/icon.png"
@@ -102,14 +121,10 @@ flutter_native_splash:
     # 768 pixels in diameter.
     image: "images/icon.png"
 
-    # Splash screen background color.
-    color: "#ffffff"
-
     # The image_dark, color_dark, icon_background_color_dark, and branding_dark set values that
     # apply when the device is in dark mode. If they are not specified, the app will use the
     # parameters from above.
     image_dark: "images/icon.png"
-    color_dark: "#333333"
 
   # The android, ios and web parameters can be used to disable generating a splash screen on a given
   # platform.

@@ -1,10 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-<<<<<<< HEAD
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.USE_FINGERPRINT"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
-=======
     <!-- flet: permission {% for k, v in cookiecutter.options.android_permissions.items() %} {% if v == True %} -->
     <uses-permission android:name="{{ k }}" />
     <!-- flet: end of permission {% endif %} {% endfor %} -->
@@ -14,7 +12,6 @@
     <!-- flet: end of feature {% endfor %} -->
 
     <!-- {% set manifest_application = cookiecutter.pyproject.get('tool', {}).get('flet', {}).get('android', {}).get('manifest_application', {}) %} -->
->>>>>>> 9782991a5c20744354a7177d3f15f5c145d03864
     <application
         android:label="{{ cookiecutter.product_name }}"
         android:name="${applicationName}"
